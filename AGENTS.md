@@ -31,15 +31,14 @@ Only I add root level files and folders and I expect generally the structure to 
 
 Structure
 =========
-
-"src/" is split into a common directory, holding interfaces between components at that level and
-the components themselves. Each component resides in its own folder under src/ and has its own
+"src/" is split into a common directory, holding interfaces between apps at that level and
+the apps themselves. Each app resides in its own folder under src/ and has its own
 makefile. Going deeper into the source tree, folders will be used to split features. As an imaginary
-example, src/component1 would look like:
+example, src/app1 would look like:
 
 src/
-    common/                         -- common to all the components
-    component1/
+    common/                         -- common to all the apps
+    app1/
         common/                     -- common inside this particular component
         feature1.h                  -- a feature always has a header
         feature1/                   -- a feature has a folder named after it
@@ -52,8 +51,8 @@ src/
         feature2.h
         feature2/
             ...
-        makefile                    -- one makefile per component
-        run.sh                      -- each component (if applicable) is run by this script
+        makefile                    -- one makefile per app
+        run.sh                      -- each app (if applicable) is run by this script
 
 docs/                               -- we keep documentation regarding the project in here
 data/                               -- data
@@ -63,6 +62,8 @@ Coding
 ======
 
 1. Max 100 characters wide and 500 lines files.
+2. Main utilitaries are co-lib and utils, those can be found in ~/workspace/utils and in
+~/workspace/co-lib
 
 Index
 =====
@@ -76,6 +77,8 @@ A glossary of the project. Max 2 lines of description per file.
 5. docs/ -- documentation about the project
 6. data/ -- data used by the project
 7. tests/ -- tests covering the project's parts
-8. src/ -- all source code, one folder per component
-9. src/common/ -- interfaces shared between components
-10. src/term/ -- terminal app component; see its README.md
+8. src/ -- all source code, one folder per app
+9. src/common/ -- interfaces shared between apps
+10. src/term/ -- terminal app; see docs/term.md
+11. docs/WORKFLOW.md -- how the user and the agent work together
+12. docs/term.md -- term app design, decided interfaces, and open questions
