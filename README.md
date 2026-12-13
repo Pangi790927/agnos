@@ -1,2 +1,2 @@
-# agnos
-Agnos is an coding agent.
+# Agnos
+Agnos is a coding agent.
