@@ -10,9 +10,16 @@
 namespace term
 {
 
+struct session_t;
+
+using session_p = std::shared_ptr<session_t>;
+
 enum event_e : int32_t {
     EVENT_NONE,
+    EVENT_KEY,
     EVENT_MOUSE,
+    EVENT_RESIZE,
+    EVENT_SIGNAL,
 };
 
 /* header for events going around inside the terminal, meant to be inherited */

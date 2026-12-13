@@ -35,3 +35,15 @@ Terms
 app       -- the thing that produces a binary; src/term is one.
 component -- a part of an app; term_input is one.
 feature   -- synonym for component.
+
+Turns
+=====
+
+When given a turn to write, change only the items listed. Report adjacent issues as notes
+instead of fixing them unasked.
+
+A question is answered, not implemented. An analysis ends with a recommendation and leaves the
+decision to the user.
+
+Keep replies short; the user asks for depth when they want it. When the user numbers or letters
+their points, answer them in the same order.

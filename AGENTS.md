@@ -29,6 +29,9 @@ resolves the problem then it is not a fix and it shouldn't be added.
 
 Only I add root level files and folders and I expect generally the structure to be kept.
 
+If a future self would need to remember some rule, maybe ask me if said rule/indication should be
+recorded, providing the rule/indication to me.
+
 Structure
 =========
 "src/" is split into a common directory, holding interfaces between apps at that level and
@@ -82,3 +85,6 @@ A glossary of the project. Max 2 lines of description per file.
 10. src/term/ -- terminal app; see docs/term.md
 11. docs/WORKFLOW.md -- how the user and the agent work together
 12. docs/term.md -- term app design, decided interfaces, and open questions
+13. src/term/makefile -- build dispatch (linux/windows)
+14. src/term/linux.makefile -- Linux build
+15. src/term/windows.makefile -- Windows build (untested)
