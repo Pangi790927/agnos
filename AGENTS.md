@@ -88,3 +88,4 @@ A glossary of the project. Max 2 lines of description per file.
 13. src/term/makefile -- build dispatch (linux/windows)
 14. src/term/linux.makefile -- Linux build
 15. src/term/windows.makefile -- Windows build (untested)
+16. src/term/run.sh -- builds and runs the term app

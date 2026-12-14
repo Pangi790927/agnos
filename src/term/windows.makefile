@@ -1,6 +1,7 @@
 # Windows build. Untested as of 2026-12-13: colib still lacks async console input, so the
 # platform sources this picks up do not exist yet.
-NAME      := term.exe
+BUILD     := build
+NAME      := ${BUILD}/term.exe
 
 CXX       := cl
 CXX_FLAGS := /EHs /await:strict /std:c++20 /Zi /MD /Zc:preprocessor /O2
@@ -20,12 +21,14 @@ LIBS      :=
 all: ${NAME}
 
 ${NAME}: ${OBJS}
+	@mkdir -p ${BUILD}
 	${CXX} ${CXX_FLAGS} ${OBJS} ${LIBS} /Fe:$@
 
 %.obj: %.cpp
 	${CXX} /c ${CXX_FLAGS} ${INCLUDES} $< /Fo$@
 
 clean:
-	rm -f ${OBJS} ${NAME}
+	rm -rf ${BUILD}
+	rm -f ${OBJS}
 
 .PHONY: all clean

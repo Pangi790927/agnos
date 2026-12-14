@@ -63,18 +63,17 @@ enum mouse_e : int32_t {
 
 struct mouse_t : public event_t {
     mouse_e mouse_type;
-    point_t pos;
+    vec2_t pos;
 };
+
+struct input_state_t;
+using input_state_p = std::shared_ptr<input_state_t>;
 
 /* Returns the key event in ev, or nullptr if ev is not a key event. */
 const key_t *get_key_event(const event_p &ev);
 
 /* Returns the mouse event in ev, or nullptr if ev is not a mouse event. */
 const mouse_t *get_mouse_event(const event_p &ev);
-
-struct input_state_t;
-
-using input_state_p = std::shared_ptr<input_state_t>;
 
 /* Enters input mode: raw terminal and mouse reporting. */
 input_state_p init_input();

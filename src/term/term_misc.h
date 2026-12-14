@@ -6,16 +6,16 @@
 namespace term
 {
 
-struct point_t {
+struct vec2_t {
     int x, y;
 
-    point_t operator+(const point_t &o) const;
-    point_t operator-(const point_t &o) const;
-    point_t &operator+=(const point_t &o);
-    point_t &operator-=(const point_t &o);
+    vec2_t operator+(const vec2_t &o) const;
+    vec2_t operator-(const vec2_t &o) const;
+    vec2_t &operator+=(const vec2_t &o);
+    vec2_t &operator-=(const vec2_t &o);
 
-    bool operator==(const point_t &o) const;
-    bool operator!=(const point_t &o) const;
+    bool operator==(const vec2_t &o) const;
+    bool operator!=(const vec2_t &o) const;
 };
 
 }

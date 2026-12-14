@@ -1,4 +1,5 @@
-NAME      := term
+BUILD     := build
+NAME      := ${BUILD}/term
 
 CXX       := g++
 CXX_FLAGS := -std=c++2a -O3 -g -Wno-format-security
@@ -19,6 +20,7 @@ LIBS      := -lpthread -ldl
 all: ${NAME}
 
 ${NAME}: ${OBJS}
+	@mkdir -p ${BUILD}
 	${CXX} ${CXX_FLAGS} ${OBJS} ${LIBS} -o $@
 
 %.o: %.cpp
@@ -27,6 +29,7 @@ ${NAME}: ${OBJS}
 -include ${DEPS}
 
 clean:
-	rm -f ${OBJS} ${DEPS} ${NAME}
+	rm -rf ${BUILD}
+	rm -f ${OBJS} ${DEPS}
 
 .PHONY: all clean
